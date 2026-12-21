@@ -8,13 +8,21 @@
   <link rel="stylesheet" href="../dist/livery.css">
   <style>
     /* demo-only page chrome */
-    body { padding-block: var(--lv-space-5); }
+    main { padding-block: var(--lv-space-5); }
     .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
     .split > * { padding: var(--lv-space-4); background: var(--lv-bg); color: var(--lv-fg); margin: 0; }
     footer { color: var(--lv-muted); font-size: var(--lv-text-sm); }
   </style>
 </head>
 <body>
+  <header data-sticky>
+    <a href="./">livery</a>
+    <nav aria-label="Site"><ul>
+      <li><a href="./" aria-current="page">Demo</a></li>
+      <li><a href="https://github.com/niaeashes/livery-css">Source</a></li>
+      <li><a href="../dist/livery.css">CSS</a></li>
+    </ul></nav>
+  </header>
   <main class="lv-container lv-stack">
     <header class="lv-stack">
       <p class="lv-label"><span class="lv-led" data-on data-blink></span> style-only · zero JS · MIT</p>

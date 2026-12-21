@@ -1,9 +1,12 @@
 /*
  * Forms. State comes from native attributes and ARIA, never from JS-added classes:
  *   :disabled, :invalid, :checked, [aria-pressed], [aria-invalid], [aria-busy]
+ *
+ * Links in the site header's <nav> (body > header nav a) are drawn as keys too;
+ * aria-current lights the key for the page you are on.
  */
 @layer livery.base {
-  :where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], body > header nav a) {
     display: inline-flex;
     align-items: center;
     gap: var(--lv-space-2);
@@ -16,28 +19,32 @@
     font-size: var(--lv-text-sm);
     text-transform: uppercase;
     letter-spacing: var(--lv-tracking-label);
+    text-decoration-line: none;
     cursor: pointer;
     transition:
       background var(--lv-fast) var(--lv-ease),
       color var(--lv-fast) var(--lv-ease),
       box-shadow var(--lv-fast) var(--lv-ease);
   }
-  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):hover {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], body > header nav a):hover {
     color: var(--lv-accent);
+    text-shadow: none;
     box-shadow: 0 0 0.75em var(--lv-shadow);
   }
-  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):active {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"], body > header nav a):active {
     translate: 0 1px;
   }
 
   /* Primary action = lit key. */
-  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"]) {
+  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"],
+    body > header nav a[aria-current]:not([aria-current="false"])) {
     background: var(--lv-accent);
     border-color: var(--lv-accent);
     color: var(--lv-on-accent);
     box-shadow: 0 0 0.9em var(--lv-shadow);
   }
-  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"]):hover {
+  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"],
+    body > header nav a[aria-current]:not([aria-current="false"])):hover {
     color: var(--lv-on-accent);
     background: color-mix(in oklch, var(--lv-accent) 82%, var(--lv-bg));
   }

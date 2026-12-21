@@ -168,4 +168,59 @@
   }
   :where(summary::marker) { color: var(--lv-accent); }
   :where(details[open] > summary) { margin-block-end: var(--lv-space-2); }
+
+  /*
+   * Site header: only the page-level <header> (body > header), so a <header>
+   * inside <article> or <section> stays a plain block.
+   *
+   *   <body>
+   *     <header>
+   *       <a href="/">livery</a>
+   *       <nav><ul>
+   *         <li><a href="/" aria-current="page">Home</a></li>
+   *         <li><a href="/docs/">Docs</a></li>
+   *       </ul></nav>
+   *     </header>
+   *
+   * The first child is the brand. Nav links are drawn as keys (see forms.css);
+   * aria-current lights the one for the current page.
+   * Opt-in: [data-sticky] pins it to the top while scrolling.
+   * Narrow screens: the nav wraps; anything fancier is up to the page.
+   */
+  :where(body > header) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lv-space-2) var(--lv-space-4);
+    padding: var(--lv-space-3) var(--lv-space-4);
+    background: var(--lv-bg);
+    border-block-end: var(--lv-stroke) solid var(--lv-line);
+  }
+  :where(body > header[data-sticky]) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+  :where(body > header > *) { margin: 0; }
+
+  /* Brand: silkscreened model name, not a hyperlink. */
+  :where(body > header > :first-child) {
+    font-size: var(--lv-text-md);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--lv-tracking-label);
+  }
+  :where(body > header > a:first-child, body > header > :first-child a) {
+    color: var(--lv-fg);
+    text-decoration-line: none;
+  }
+
+  :where(body > header nav :is(ul, ol)) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lv-space-2);
+    padding: 0;
+    list-style: none;
+  }
 }
