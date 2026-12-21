@@ -1,0 +1,53 @@
+{
+  "name": "scope",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Style-only CSS framework with an oscilloscope aesthetic. Works on white and black.",
+  "type": "module",
+  "style": "./dist/scope.css",
+  "main": "./dist/scope.css",
+  "exports": {
+    ".": {
+      "style": "./dist/scope.css",
+      "default": "./dist/scope.css"
+    },
+    "./min": {
+      "style": "./dist/scope.min.css",
+      "default": "./dist/scope.min.css"
+    },
+    "./tokens": {
+      "style": "./dist/scope.tokens.css",
+      "default": "./dist/scope.tokens.css"
+    },
+    "./classless": {
+      "style": "./dist/scope.classless.css",
+      "default": "./dist/scope.classless.css"
+    },
+    "./components/*": {
+      "style": "./dist/components/*.css",
+      "default": "./dist/components/*.css"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "browserslist": [
+    "baseline widely available"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node --watch-path=src scripts/build.mjs",
+    "serve": "python3 -m http.server 4173",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "browserslist": "^4.30.0",
+    "lightningcss": "^1.33.0"
+  }
+}

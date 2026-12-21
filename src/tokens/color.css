@@ -1,0 +1,63 @@
+/*
+ * Color tokens.
+ *
+ * Every color is a light-dark() pair, so the whole framework follows the
+ * element's used `color-scheme`. Dark = phosphor on a CRT. Light = ink on
+ * chart paper (a plotter / thermal printout of the same trace).
+ *
+ * Switch per page or per subtree:
+ *   <html data-theme="dark">     force dark
+ *   <section data-theme="light"> force light inside
+ *   (nothing)                    follow the OS
+ */
+@layer scope.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Surfaces */
+    --sc-bg:        light-dark(oklch(98.4% 0.004 150), oklch(13.5% 0.012 165));
+    --sc-surface:   light-dark(oklch(100% 0 0),        oklch(17% 0.016 165));
+    --sc-screen:    light-dark(oklch(99.2% 0.006 110), oklch(10% 0.014 165));
+    --sc-bezel:     light-dark(oklch(90% 0.006 150),   oklch(26% 0.01 165));
+
+    /* Ink */
+    --sc-fg:        light-dark(oklch(22% 0.02 165),    oklch(90% 0.06 150));
+    --sc-muted:     light-dark(oklch(48% 0.015 165),   oklch(66% 0.04 155));
+    --sc-faint:     light-dark(oklch(70% 0.01 165),    oklch(42% 0.03 160));
+
+    /* Graticule */
+    --sc-grid:       light-dark(oklch(55% 0.08 150 / 0.14), oklch(80% 0.12 150 / 0.10));
+    --sc-grid-major: light-dark(oklch(45% 0.1 150 / 0.32),  oklch(80% 0.14 150 / 0.26));
+    --sc-line:       light-dark(oklch(30% 0.02 165 / 0.22), oklch(85% 0.08 150 / 0.20));
+
+    /* Channels: CH1 phosphor green, CH2 yellow, CH3 cyan, CH4 magenta */
+    --sc-ch1: light-dark(oklch(50% 0.16 148), oklch(87% 0.23 146));
+    --sc-ch2: light-dark(oklch(56% 0.14 82),  oklch(90% 0.17 98));
+    --sc-ch3: light-dark(oklch(52% 0.13 230), oklch(84% 0.13 215));
+    --sc-ch4: light-dark(oklch(52% 0.2 345),  oklch(76% 0.2 345));
+
+    /* Status */
+    --sc-ok:    var(--sc-ch1);
+    --sc-warn:  var(--sc-ch2);
+    --sc-alert: light-dark(oklch(52% 0.2 28), oklch(72% 0.2 28));
+
+    /* The active channel. Everything "lit" uses this. */
+    --sc-accent: var(--sc-ch1);
+
+    /* Phosphor glow: transparent on paper, bloom on the CRT. */
+    --sc-glow: light-dark(transparent, color-mix(in oklch, var(--sc-accent) 55%, transparent));
+
+    /* Text placed on top of an accent fill */
+    --sc-on-accent: light-dark(oklch(100% 0 0), oklch(12% 0.02 165));
+  }
+
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"]  { color-scheme: dark; }
+
+  /* Channel selection works on any element: <div data-ch="2"> */
+  [data-ch="1"] { --sc-accent: var(--sc-ch1); }
+  [data-ch="2"] { --sc-accent: var(--sc-ch2); }
+  [data-ch="3"] { --sc-accent: var(--sc-ch3); }
+  [data-ch="4"] { --sc-accent: var(--sc-ch4); }
+  [data-ch="alert"] { --sc-accent: var(--sc-alert); }
+}

@@ -1,0 +1,171 @@
+/* Classless base: plain semantic HTML already looks like the instrument. */
+@layer scope.base {
+  :where(html) {
+    background: var(--sc-bg);
+    color: var(--sc-fg);
+    font-family: var(--sc-font-body);
+    font-size: 100%;
+    line-height: var(--sc-leading);
+    font-variant-numeric: tabular-nums slashed-zero;
+    accent-color: var(--sc-accent);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(body) {
+    font-size: var(--sc-text-md);
+  }
+
+  :where(::selection) {
+    background: var(--sc-accent);
+    color: var(--sc-on-accent);
+  }
+
+  :where(:focus-visible) {
+    outline: var(--sc-trace) solid var(--sc-accent);
+    outline-offset: 2px;
+  }
+
+  /* Headings read like front-panel silkscreen. */
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  :where(h1) { font-size: var(--sc-text-2xl); letter-spacing: -0.01em; }
+  :where(h2) { font-size: var(--sc-text-xl); }
+  :where(h3) { font-size: var(--sc-text-lg); }
+  :where(h4, h5, h6) {
+    font-size: var(--sc-text-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, figure, table, form, fieldset, hr)
+    + :where(*) {
+    margin-block-start: var(--sc-space-3);
+  }
+  :where(* + h1, * + h2, * + h3) { margin-block-start: var(--sc-space-5); }
+
+  :where(a) {
+    color: var(--sc-accent);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-shadow var(--sc-fast) var(--sc-ease);
+  }
+  :where(a:hover) {
+    text-decoration-style: solid;
+    text-shadow: 0 0 0.5em var(--sc-glow);
+  }
+
+  :where(small) { font-size: var(--sc-text-sm); color: var(--sc-muted); }
+  :where(strong, b) { font-weight: 700; }
+
+  /* <mark> is a measurement cursor. */
+  :where(mark) {
+    background: color-mix(in oklch, var(--sc-accent) 22%, transparent);
+    color: inherit;
+    box-shadow: inset 0 calc(var(--sc-trace) * -1) 0 var(--sc-accent);
+    padding-inline: 0.15em;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--sc-font-mono);
+    font-size: 0.92em;
+  }
+  :where(code) {
+    color: var(--sc-accent);
+  }
+  :where(kbd) {
+    padding: 0.05em 0.4em;
+    border: var(--sc-stroke) solid var(--sc-line);
+    border-block-end-width: 2px;
+    border-radius: var(--sc-radius);
+    font-size: var(--sc-text-sm);
+  }
+  :where(pre) {
+    padding: var(--sc-space-3);
+    overflow-x: auto;
+    background: var(--sc-screen);
+    border: var(--sc-stroke) solid var(--sc-line);
+    border-inline-start: var(--sc-trace) solid var(--sc-accent);
+  }
+  :where(pre code) { color: inherit; }
+
+  :where(blockquote) {
+    padding-inline-start: var(--sc-space-3);
+    border-inline-start: var(--sc-trace) dashed var(--sc-accent);
+    color: var(--sc-muted);
+  }
+
+  :where(ul, ol) { padding-inline-start: 1.5em; }
+  :where(ul) { list-style: square; }
+  :where(li::marker) { color: var(--sc-accent); }
+
+  :where(dl) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--sc-space-1) var(--sc-space-3);
+  }
+  :where(dt) {
+    font-size: var(--sc-text-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+  :where(dd) { margin: 0; }
+
+  /* <hr> is a flat trace. */
+  :where(hr) {
+    border: 0;
+    block-size: var(--sc-trace);
+    background: var(--sc-accent);
+    box-shadow: 0 0 0.6em var(--sc-glow);
+    opacity: 0.85;
+    margin-block: var(--sc-space-4);
+  }
+
+  :where(figure) { display: grid; gap: var(--sc-space-2); }
+  :where(figcaption) {
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+
+  :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--sc-text-sm);
+  }
+  :where(th, td) {
+    padding: var(--sc-space-1) var(--sc-space-2);
+    text-align: start;
+    border-block-end: var(--sc-stroke) dotted var(--sc-line);
+  }
+  :where(th) {
+    font-weight: 600;
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+    border-block-end: var(--sc-stroke) solid var(--sc-fg);
+  }
+  :where(td:is([data-num], .num)) { text-align: end; }
+  :where(tbody tr:hover) { background: color-mix(in oklch, var(--sc-accent) 7%, transparent); }
+
+  :where(details) {
+    border: var(--sc-stroke) solid var(--sc-line);
+    padding: var(--sc-space-2) var(--sc-space-3);
+  }
+  :where(summary) {
+    cursor: pointer;
+    font-size: var(--sc-text-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+  }
+  :where(summary::marker) { color: var(--sc-accent); }
+  :where(details[open] > summary) { margin-block-end: var(--sc-space-2); }
+}

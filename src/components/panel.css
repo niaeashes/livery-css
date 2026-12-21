@@ -1,0 +1,71 @@
+/*
+ * .sc-panel — a front-panel section with silkscreened label.
+ *
+ *   <section class="sc-panel" data-label="Trigger"> … </section>
+ *
+ * .sc-led — an indicator lamp.
+ *
+ *   <span class="sc-led" data-ch="1" data-on></span> RUN
+ */
+@layer scope.components {
+  .sc-panel {
+    position: relative;
+    padding: var(--sc-space-4) var(--sc-space-3) var(--sc-space-3);
+    background: var(--sc-surface);
+    border: var(--sc-stroke) solid var(--sc-line);
+    border-radius: var(--sc-radius);
+  }
+  .sc-panel[data-label]::before {
+    content: attr(data-label);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--sc-space-3);
+    translate: 0 -50%;
+    padding-inline: var(--sc-space-1);
+    background: var(--sc-bg);
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+  /* Registration marks in the corners, like a bezel. */
+  .sc-panel::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --_m: 8px;
+    --_c: var(--sc-accent);
+    background:
+      linear-gradient(var(--_c), var(--_c)) top left / var(--_m) 1px,
+      linear-gradient(var(--_c), var(--_c)) top left / 1px var(--_m),
+      linear-gradient(var(--_c), var(--_c)) top right / var(--_m) 1px,
+      linear-gradient(var(--_c), var(--_c)) top right / 1px var(--_m),
+      linear-gradient(var(--_c), var(--_c)) bottom left / var(--_m) 1px,
+      linear-gradient(var(--_c), var(--_c)) bottom left / 1px var(--_m),
+      linear-gradient(var(--_c), var(--_c)) bottom right / var(--_m) 1px,
+      linear-gradient(var(--_c), var(--_c)) bottom right / 1px var(--_m);
+    background-repeat: no-repeat;
+  }
+
+  .sc-led {
+    display: inline-block;
+    inline-size: 0.6em;
+    block-size: 0.6em;
+    border-radius: 50%;
+    vertical-align: 0.05em;
+    border: var(--sc-stroke) solid var(--sc-accent);
+    background: transparent;
+  }
+  .sc-led[data-on] {
+    background: var(--sc-accent);
+    box-shadow: 0 0 0.5em var(--sc-glow), 0 0 1.2em var(--sc-glow);
+  }
+  .sc-led[data-blink] {
+    animation: sc-blink 1s steps(1) infinite;
+  }
+  @keyframes sc-blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-led[data-blink] { animation: none; }
+  }
+}

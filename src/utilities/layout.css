@@ -1,0 +1,24 @@
+/* Small layout helpers, measured in graticule divisions. */
+@layer scope.utilities {
+  .sc-container {
+    inline-size: min(100% - 2 * var(--sc-space-4), 72rem);
+    margin-inline: auto;
+  }
+  .sc-stack { display: grid; gap: var(--sc-space-3); align-content: start; }
+  .sc-stack > * + * { margin-block-start: 0; }
+  .sc-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-space-2); }
+  .sc-grid {
+    --sc-min: calc(var(--sc-div) * 12);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--sc-min), 100%), 1fr));
+    gap: var(--sc-space-4);
+  }
+  .sc-grid > * { margin-block-start: 0; }
+  .sc-label {
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+  .sc-glow { text-shadow: 0 0 0.4em var(--sc-glow); color: var(--sc-accent); }
+}

@@ -1,0 +1,114 @@
+/*
+ * .sc-screen — the CRT / graticule.
+ *
+ *   <figure class="sc-screen">
+ *     <svg viewBox="0 0 100 80" preserveAspectRatio="none">
+ *       <polyline data-ch="1" points="…" />
+ *       <path data-ch="2" d="…" />
+ *     </svg>
+ *     <div class="sc-readout">…</div>
+ *   </figure>
+ *
+ * Knobs:  --sc-cols (10)  --sc-rows (8)
+ * Extras: [data-sweep]  animated beam (honours reduced motion)
+ */
+@layer scope.components {
+  .sc-screen {
+    --sc-cols: 10;
+    --sc-rows: 8;
+    --_cw: calc(100% / var(--sc-cols));
+    --_rh: calc(100% / var(--sc-rows));
+    --_tick: 7px;
+    --_vignette: light-dark(transparent, oklch(0% 0 0 / 0.5));
+
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: var(--sc-cols) / var(--sc-rows);
+    inline-size: 100%;
+    overflow: hidden;
+    border: var(--sc-stroke) solid var(--sc-grid-major);
+    border-radius: var(--sc-radius);
+    background:
+      /* centre axes */
+      linear-gradient(var(--sc-grid-major), var(--sc-grid-major)) center / 100% 1px no-repeat,
+      linear-gradient(var(--sc-grid-major), var(--sc-grid-major)) center / 1px 100% no-repeat,
+      /* 5 sub-ticks per division along the axes */
+      repeating-linear-gradient(to right, var(--sc-grid-major) 0 1px, transparent 1px calc(var(--_cw) / 5))
+        center / 100% var(--_tick) no-repeat,
+      repeating-linear-gradient(to bottom, var(--sc-grid-major) 0 1px, transparent 1px calc(var(--_rh) / 5))
+        center / var(--_tick) 100% no-repeat,
+      /* divisions */
+      linear-gradient(to right, var(--sc-grid) 1px, transparent 1px) 0 0 / var(--_cw) var(--_rh),
+      linear-gradient(to bottom, var(--sc-grid) 1px, transparent 1px) 0 0 / var(--_cw) var(--_rh),
+      var(--sc-screen);
+  }
+
+  /* Vignette + faint scanlines on the CRT; nothing on paper. */
+  .sc-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, var(--_vignette)),
+      repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in oklch, var(--_vignette) 35%, transparent) 2px 3px);
+  }
+
+  .sc-screen > svg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .sc-screen :where(polyline, path, line) {
+    fill: none;
+    stroke: var(--sc-accent);
+    stroke-width: var(--sc-trace);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 2px var(--sc-glow)) drop-shadow(0 0 6px var(--sc-glow));
+  }
+
+  /* Measurement cursors: <line class="sc-cursor" …> */
+  .sc-screen :where(.sc-cursor) {
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+    filter: none;
+    opacity: 0.8;
+  }
+
+  .sc-screen > .sc-readout {
+    position: absolute;
+    inset-inline: var(--sc-space-2);
+    inset-block-end: var(--sc-space-2);
+    z-index: 3;
+  }
+  .sc-screen > .sc-readout:first-child {
+    inset-block: var(--sc-space-2) auto;
+  }
+
+  /* Sweep beam */
+  .sc-screen[data-sweep]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 12%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, color-mix(in oklch, var(--sc-accent) 18%, transparent));
+    animation: sc-sweep 2.4s linear infinite;
+  }
+  @keyframes sc-sweep {
+    from { translate: -100% 0; }
+    to { translate: 840% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-screen[data-sweep]::before { animation: none; display: none; }
+  }
+}

@@ -1,0 +1,178 @@
+/*
+ * Forms. State comes from native attributes and ARIA, never from JS-added classes:
+ *   :disabled, :invalid, :checked, [aria-pressed], [aria-invalid], [aria-busy]
+ */
+@layer scope.base {
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sc-space-2);
+    padding: var(--sc-space-1) var(--sc-space-3);
+    min-block-size: calc(var(--sc-div) * 1.5);
+    border: var(--sc-stroke) solid currentColor;
+    border-radius: var(--sc-radius);
+    background: transparent;
+    color: var(--sc-fg);
+    font-size: var(--sc-text-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    cursor: pointer;
+    transition:
+      background var(--sc-fast) var(--sc-ease),
+      color var(--sc-fast) var(--sc-ease),
+      box-shadow var(--sc-fast) var(--sc-ease);
+  }
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):hover {
+    color: var(--sc-accent);
+    box-shadow: 0 0 0.75em var(--sc-glow);
+  }
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):active {
+    translate: 0 1px;
+  }
+
+  /* Primary action = lit key. */
+  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"]) {
+    background: var(--sc-accent);
+    border-color: var(--sc-accent);
+    color: var(--sc-on-accent);
+    box-shadow: 0 0 0.9em var(--sc-glow);
+  }
+  :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"]):hover {
+    color: var(--sc-on-accent);
+    background: color-mix(in oklch, var(--sc-accent) 88%, var(--sc-fg));
+  }
+
+  /* Toggle key: an LED on the key face shows its state. */
+  :where(button[aria-pressed])::before {
+    content: "";
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: 50%;
+    border: var(--sc-stroke) solid currentColor;
+  }
+  :where(button[aria-pressed="true"])::before {
+    background: currentColor;
+  }
+
+  :where(button, input, select, textarea):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  :where([aria-busy="true"]) { cursor: progress; }
+  :where(button[aria-busy="true"])::after {
+    content: "";
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    border: var(--sc-trace) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: sc-spin 0.8s linear infinite;
+  }
+
+  :where(label) {
+    display: block;
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-muted);
+  }
+  :where(label) > :where(input, select, textarea) {
+    margin-block-start: var(--sc-space-1);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"]),
+    select,
+    textarea
+  ) {
+    display: block;
+    inline-size: 100%;
+    padding: var(--sc-space-1) var(--sc-space-2);
+    min-block-size: calc(var(--sc-div) * 1.5);
+    background: var(--sc-screen);
+    color: var(--sc-fg);
+    font-size: var(--sc-text-md);
+    border: var(--sc-stroke) solid var(--sc-line);
+    border-block-end: var(--sc-trace) solid var(--sc-faint);
+    border-radius: var(--sc-radius);
+    transition: border-color var(--sc-fast) var(--sc-ease), box-shadow var(--sc-fast) var(--sc-ease);
+  }
+  :where(input, select, textarea):focus-visible {
+    outline: none;
+    border-block-end-color: var(--sc-accent);
+    box-shadow: 0 0.35em 0.6em -0.45em var(--sc-glow);
+  }
+  :where(input, select, textarea):where(:user-invalid, [aria-invalid="true"]) {
+    --sc-accent: var(--sc-alert);
+    border-block-end-color: var(--sc-alert);
+  }
+  :where(::placeholder) { color: var(--sc-faint); }
+  :where(textarea) { min-block-size: calc(var(--sc-div) * 4); resize: vertical; }
+
+  :where(input[type="checkbox"], input[type="radio"]) {
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+    margin-inline-end: var(--sc-space-1);
+  }
+
+  /* Range = a fader on a trace. */
+  :where(input[type="range"]) {
+    inline-size: 100%;
+    background: transparent;
+  }
+
+  :where(fieldset) {
+    border: var(--sc-stroke) solid var(--sc-line);
+    padding: var(--sc-space-3);
+    display: grid;
+    gap: var(--sc-space-3);
+  }
+  :where(legend) {
+    padding-inline: var(--sc-space-1);
+    font-size: var(--sc-text-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--sc-tracking-label);
+    color: var(--sc-accent);
+  }
+
+  /* meter / progress = bar-graph display, segmented every division. */
+  :where(progress, meter) {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: calc(var(--sc-div) / 2);
+    border: var(--sc-stroke) solid var(--sc-line);
+    background: var(--sc-screen);
+  }
+  :where(progress)::-webkit-progress-bar { background: transparent; }
+  :where(progress)::-webkit-progress-value,
+  :where(meter)::-webkit-meter-optimum-value {
+    background: repeating-linear-gradient(
+      to right, var(--sc-accent) 0 calc(var(--sc-div) / 3 - 2px), transparent 0 calc(var(--sc-div) / 3)
+    );
+  }
+  :where(meter)::-webkit-meter-bar { background: transparent; border: 0; }
+  :where(meter)::-webkit-meter-suboptimum-value {
+    background: repeating-linear-gradient(
+      to right, var(--sc-warn) 0 calc(var(--sc-div) / 3 - 2px), transparent 0 calc(var(--sc-div) / 3)
+    );
+  }
+  :where(meter)::-webkit-meter-even-less-good-value {
+    background: repeating-linear-gradient(
+      to right, var(--sc-alert) 0 calc(var(--sc-div) / 3 - 2px), transparent 0 calc(var(--sc-div) / 3)
+    );
+  }
+  :where(progress)::-moz-progress-bar,
+  :where(meter)::-moz-meter-bar {
+    background: repeating-linear-gradient(
+      to right, var(--sc-accent) 0 calc(var(--sc-div) / 3 - 2px), transparent 0 calc(var(--sc-div) / 3)
+    );
+  }
+
+  @keyframes sc-spin { to { rotate: 1turn; } }
+}

@@ -1,0 +1,40 @@
+/* Type, space, line and motion tokens. */
+@layer scope.tokens {
+  :root {
+    --sc-font-mono: "JetBrains Mono", "IBM Plex Mono", "Berkeley Mono", ui-monospace,
+      "SF Mono", Menlo, Consolas, monospace;
+    --sc-font-body: var(--sc-font-mono);
+
+    --sc-text-xs: 0.6875rem;
+    --sc-text-sm: 0.8125rem;
+    --sc-text-md: 0.9375rem;
+    --sc-text-lg: 1.25rem;
+    --sc-text-xl: 1.75rem;
+    --sc-text-2xl: 2.5rem;
+    --sc-leading: 1.6;
+    --sc-tracking-label: 0.08em;
+
+    /* One division of the graticule. Spacing is counted in divisions. */
+    --sc-div: 1.5rem;
+    --sc-space-1: calc(var(--sc-div) / 6);
+    --sc-space-2: calc(var(--sc-div) / 3);
+    --sc-space-3: calc(var(--sc-div) / 2);
+    --sc-space-4: var(--sc-div);
+    --sc-space-5: calc(var(--sc-div) * 2);
+
+    --sc-stroke: 1px;
+    --sc-trace: 2px;
+    --sc-radius: 2px;
+
+    --sc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --sc-fast: 120ms;
+    --sc-slow: 400ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --sc-fast: 0ms;
+      --sc-slow: 0ms;
+    }
+  }
+}
