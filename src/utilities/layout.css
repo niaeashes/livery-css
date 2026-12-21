@@ -6,7 +6,7 @@
   }
   .lv-stack { display: grid; gap: var(--lv-space-3); align-content: start; }
   .lv-stack > * + * { margin-block-start: 0; }
-  .lv-stack > * + :is(h1, h2, h3) { margin-block-start: var(--lv-space-4); }
+  .lv-stack > :not(.lv-label) + :is(h1, h2, h3) { margin-block-start: var(--lv-space-4); }
   .lv-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lv-space-2); }
   .lv-grid {
     --lv-min: calc(var(--lv-div) * 12);
