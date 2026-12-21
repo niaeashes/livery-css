@@ -24,7 +24,7 @@
   }
   :where(button, input[type="button"], input[type="submit"], input[type="reset"]):hover {
     color: var(--lv-accent);
-    box-shadow: 0 0 0.75em var(--lv-glow);
+    box-shadow: 0 0 0.75em var(--lv-shadow);
   }
   :where(button, input[type="button"], input[type="submit"], input[type="reset"]):active {
     translate: 0 1px;
@@ -35,11 +35,11 @@
     background: var(--lv-accent);
     border-color: var(--lv-accent);
     color: var(--lv-on-accent);
-    box-shadow: 0 0 0.9em var(--lv-glow);
+    box-shadow: 0 0 0.9em var(--lv-shadow);
   }
   :where(button[type="submit"], input[type="submit"], button[aria-pressed="true"]):hover {
     color: var(--lv-on-accent);
-    background: color-mix(in oklch, var(--lv-accent) 88%, var(--lv-fg));
+    background: color-mix(in oklch, var(--lv-accent) 82%, var(--lv-bg));
   }
 
   /* Toggle key: an LED on the key face shows its state. */

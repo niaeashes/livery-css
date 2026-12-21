@@ -3,6 +3,7 @@
 A style-only CSS framework that looks like a bench oscilloscope.
 It is the opposite of a headless UI: it ships **looks only**, with no JavaScript, no components to mount, and no runtime.
 
+- **Monochrome by default**: color only appears where you ask for it with `data-ch`.
 - **Dark** is phosphor on glass: glowing traces, graticule, vignette.
 - **Light** is ink on chart paper: the same trace as a plotter printout, with no glow.
 - Both come from **the same markup and the same tokens** (`light-dark()` + `color-scheme`).
@@ -22,8 +23,30 @@ It is the opposite of a headless UI: it ships **looks only**, with no JavaScript
 | Style only | State comes from native pseudo-classes and ARIA: `:checked` `:disabled` `:user-invalid` `[aria-pressed]` `[aria-busy]` `[aria-invalid]`. There are no JS-toggled classes. |
 | Classless first | Semantic HTML gets styled at zero specificity (`:where()`). The `.lv-*` classes are an optional extra. |
 | Easy to override | Everything lives in `@layer livery.*`, so any unlayered CSS you write wins. |
-| One accent | `--lv-accent` is the "lit" color. `data-ch="1..4"` swaps it for a subtree. |
+| Mono by default | With no attributes everything is grayscale, and `--lv-accent` (the "lit" color) is plain white/black. `data-ch="1..4"` or `data-ch="ok\|warn\|alert"` puts color on a subtree. |
+| Palette apart from wiring | Raw colors (`--lv-mono` `--lv-green` `--lv-yellow` `--lv-cyan` `--lv-magenta` `--lv-red`) are only referenced by role tokens (`--lv-ch0..4`, `--lv-ok` `--lv-warn` `--lv-alert`, `--lv-accent`). Components read roles only. |
 | Measured in divisions | `--lv-div` is one graticule division, and spacing is derived from it. |
+
+## Color
+
+Colors come in two tiers. Change the **palette** to retheme; point a **role** at a different palette entry to rewire.
+
+```css
+:root {
+  --lv-red: oklch(60% 0.22 25);       /* palette: a different red everywhere */
+  --lv-alert: var(--lv-mono);         /* role: errors and <meter> high stay monochrome */
+  --lv-warn: var(--lv-magenta);       /* role: warnings in magenta */
+  --lv-ch1: var(--lv-cyan);           /* role: channel 1 drawn in cyan */
+}
+```
+
+| Role | Default | Used by |
+|---|---|---|
+| `--lv-accent` | `--lv-ch0` (mono) | everything "lit": buttons, links, focus, LEDs, traces |
+| `--lv-ch0..4` | mono, green, yellow, cyan, magenta | `data-ch="0..4"` |
+| `--lv-ok` | green | `data-ch="ok"` |
+| `--lv-warn` | yellow | `data-ch="warn"`, `<meter>` in the low/high range |
+| `--lv-alert` | red | `data-ch="alert"`, `:user-invalid` / `aria-invalid="true"`, `<meter>` far out of range |
 
 ## Layout
 
@@ -32,7 +55,7 @@ src/
   livery.css            entry: everything
   livery.classless.css  entry: reset + tokens + base (no .lv-* classes)
   livery.tokens.css     entry: custom properties only
-  tokens/               color.css (light-dark pairs, channels), scale.css (type/space/motion)
+  tokens/               color.css (palette → roles, light-dark pairs), scale.css (type/space/motion)
   base/                 reset.css, document.css, forms.css   ← classless, :where()
   components/           screen.css, readout.css, panel.css   ← .lv-*, one file each
   utilities/            layout.css

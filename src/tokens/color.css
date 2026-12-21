@@ -5,6 +5,27 @@
  * element's used `color-scheme`. Dark = phosphor on a CRT. Light = ink on
  * chart paper (a plotter / thermal printout of the same trace).
  *
+ * Two tiers, kept apart on purpose:
+ *
+ *   1. Palette  — raw colors, named by what they look like.
+ *                 --lv-mono --lv-green --lv-yellow --lv-cyan --lv-magenta --lv-red
+ *   2. Wiring   — what each job uses. Always a var() into the palette.
+ *                 Channels  --lv-ch0 … --lv-ch4
+ *                 Status    --lv-ok --lv-warn --lv-alert
+ *                 Active    --lv-accent (what "lit" things use)
+ *
+ * Components only ever read tier 2. To retheme, change the palette; to
+ * rewire, point a tier-2 token at another palette entry, e.g.
+ *
+ *   :root { --lv-alert: var(--lv-mono); }   errors in plain ink, no red
+ *   :root { --lv-ch1: var(--lv-cyan); }     channel 1 drawn in cyan
+ *
+ * The default is monochrome: surfaces, ink and graticule carry no hue, and
+ * --lv-accent is --lv-mono. Hue appears only where markup asks for it
+ * (data-ch="1..4", data-ch="ok|warn|alert") or where native state calls a
+ * status (:user-invalid / aria-invalid → --lv-alert, <meter> low/high →
+ * --lv-warn / --lv-alert).
+ *
  * Switch per page or per subtree:
  *   <html data-theme="dark">     force dark
  *   <section data-theme="light"> force light inside
@@ -15,49 +36,76 @@
     color-scheme: light dark;
 
     /* Surfaces */
-    --lv-bg:        light-dark(oklch(98.4% 0.004 150), oklch(13.5% 0.012 165));
-    --lv-surface:   light-dark(oklch(100% 0 0),        oklch(17% 0.016 165));
-    --lv-screen:    light-dark(oklch(99.2% 0.006 110), oklch(10% 0.014 165));
-    --lv-bezel:     light-dark(oklch(90% 0.006 150),   oklch(26% 0.01 165));
+    --lv-bg:        light-dark(oklch(98.4% 0 0), oklch(14% 0 0));
+    --lv-surface:   light-dark(oklch(100% 0 0),  oklch(17.5% 0 0));
+    --lv-screen:    light-dark(oklch(99.4% 0 0), oklch(10.5% 0 0));
+    --lv-bezel:     light-dark(oklch(90% 0 0),   oklch(27% 0 0));
 
     /* Ink */
-    --lv-fg:        light-dark(oklch(22% 0.02 165),    oklch(90% 0.06 150));
-    --lv-muted:     light-dark(oklch(48% 0.015 165),   oklch(66% 0.04 155));
-    --lv-faint:     light-dark(oklch(70% 0.01 165),    oklch(42% 0.03 160));
+    --lv-fg:        light-dark(oklch(22% 0 0), oklch(90% 0 0));
+    --lv-muted:     light-dark(oklch(48% 0 0), oklch(66% 0 0));
+    --lv-faint:     light-dark(oklch(70% 0 0), oklch(42% 0 0));
 
     /* Graticule */
-    --lv-grid:       light-dark(oklch(55% 0.08 150 / 0.14), oklch(80% 0.12 150 / 0.10));
-    --lv-grid-major: light-dark(oklch(45% 0.1 150 / 0.32),  oklch(80% 0.14 150 / 0.26));
-    --lv-line:       light-dark(oklch(30% 0.02 165 / 0.22), oklch(85% 0.08 150 / 0.20));
+    --lv-grid:       light-dark(oklch(40% 0 0 / 0.12), oklch(90% 0 0 / 0.09));
+    --lv-grid-major: light-dark(oklch(30% 0 0 / 0.28), oklch(90% 0 0 / 0.22));
+    --lv-line:       light-dark(oklch(25% 0 0 / 0.22), oklch(90% 0 0 / 0.20));
 
-    /* Channels: CH1 phosphor green, CH2 yellow, CH3 cyan, CH4 magenta */
-    --lv-ch1: light-dark(oklch(50% 0.16 148), oklch(87% 0.23 146));
-    --lv-ch2: light-dark(oklch(56% 0.14 82),  oklch(90% 0.17 98));
-    --lv-ch3: light-dark(oklch(52% 0.13 230), oklch(84% 0.13 215));
-    --lv-ch4: light-dark(oklch(52% 0.2 345),  oklch(76% 0.2 345));
+    /* ---- 1. Palette ---------------------------------------------------- */
+    --lv-mono:    light-dark(oklch(22% 0 0),      oklch(96% 0 0));
+    --lv-green:   light-dark(oklch(50% 0.16 148), oklch(87% 0.23 146));
+    --lv-yellow:  light-dark(oklch(56% 0.14 82),  oklch(90% 0.17 98));
+    --lv-cyan:    light-dark(oklch(52% 0.13 230), oklch(84% 0.13 215));
+    --lv-magenta: light-dark(oklch(52% 0.2 345),  oklch(76% 0.2 345));
+    --lv-red:     light-dark(oklch(52% 0.2 28),   oklch(72% 0.2 28));
+
+    /* ---- 2. Wiring ----------------------------------------------------- */
+    /* Channels: like a scope's probe colors. CH0 is the uncolored default. */
+    --lv-ch0: var(--lv-mono);
+    --lv-ch1: var(--lv-green);
+    --lv-ch2: var(--lv-yellow);
+    --lv-ch3: var(--lv-cyan);
+    --lv-ch4: var(--lv-magenta);
 
     /* Status */
-    --lv-ok:    var(--lv-ch1);
-    --lv-warn:  var(--lv-ch2);
-    --lv-alert: light-dark(oklch(52% 0.2 28), oklch(72% 0.2 28));
+    --lv-ok:    var(--lv-green);
+    --lv-warn:  var(--lv-yellow);
+    --lv-alert: var(--lv-red);
 
     /* The active channel. Everything "lit" uses this. */
-    --lv-accent: var(--lv-ch1);
-
-    /* Phosphor glow: transparent on paper, bloom on the CRT. */
-    --lv-glow: light-dark(transparent, color-mix(in oklch, var(--lv-accent) 55%, transparent));
+    --lv-accent: var(--lv-ch0);
 
     /* Text placed on top of an accent fill */
-    --lv-on-accent: light-dark(oklch(100% 0 0), oklch(12% 0.02 165));
+    --lv-on-accent: light-dark(oklch(100% 0 0), oklch(12% 0 0));
+  }
+
+  /*
+   * Halos derived from the accent. A custom property's var() is resolved
+   * where it is declared, so these are re-declared wherever --lv-accent can
+   * change; otherwise a data-ch subtree would still glow in the root color.
+   * :where() keeps the list forgiving (an unknown pseudo-class drops only
+   * itself) and the specificity at zero.
+   */
+  :where(:root, [data-ch], :user-invalid, [aria-invalid="true"]) {
+    /* Phosphor glow: transparent on paper, bloom on the CRT. */
+    --lv-glow: light-dark(transparent, color-mix(in oklch, var(--lv-accent) 40%, transparent));
+
+    /* Keys (buttons): the same halo, as bloom on the CRT and as an ink
+       shadow on paper. Ink on white reads weaker than light on black, so
+       the paper side is denser. */
+    --lv-shadow: light-dark(color-mix(in oklch, var(--lv-accent) 60%, transparent), var(--lv-glow));
   }
 
   [data-theme="light"] { color-scheme: light; }
   [data-theme="dark"]  { color-scheme: dark; }
 
   /* Channel selection works on any element: <div data-ch="2"> */
+  [data-ch="0"] { --lv-accent: var(--lv-ch0); }
   [data-ch="1"] { --lv-accent: var(--lv-ch1); }
   [data-ch="2"] { --lv-accent: var(--lv-ch2); }
   [data-ch="3"] { --lv-accent: var(--lv-ch3); }
   [data-ch="4"] { --lv-accent: var(--lv-ch4); }
+  [data-ch="ok"]    { --lv-accent: var(--lv-ok); }
+  [data-ch="warn"]  { --lv-accent: var(--lv-warn); }
   [data-ch="alert"] { --lv-accent: var(--lv-alert); }
 }
