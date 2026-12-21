@@ -76,6 +76,21 @@ npm run watch
 npm run serve   # then open http://localhost:4173/docs/
 ```
 
+## Demo site
+
+The demo page in `docs/` is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+`npm run site` builds the same output locally into `_site/`: the pages from `docs/` plus `dist/`.
+
+The site also serves `dist/`, which gives a **demo embed** for trying livery out:
+
+```html
+<!-- livery demo embed: for trying it out, not for production -->
+<link rel="stylesheet" href="https://niaeashes.github.io/livery-css/dist/livery.min.css">
+```
+
+This URL always points at the latest build of `main`, has no version and changes without notice.
+Real sites should pin a released version from npm instead.
+
 ## Research notes (2026-12)
 
 | Project | Form | What we took |

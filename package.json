@@ -43,6 +43,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node --watch-path=src scripts/build.mjs",
+    "site": "node scripts/site.mjs",
     "serve": "python3 -m http.server 4173",
     "prepublishOnly": "npm run build"
   },

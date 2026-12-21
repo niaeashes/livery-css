@@ -4,108 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>livery — style-only CSS</title>
+  <meta name="description" content="A style-only CSS framework. Plain HTML, no JavaScript, works on white and black.">
   <link rel="stylesheet" href="../dist/livery.css">
   <style>
-    /* demo-only: page chrome */
+    /* demo-only page chrome */
     body { padding-block: var(--lv-space-5); }
-    .split { display: grid; grid-template-columns: 1fr 1fr; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
     .split > * { padding: var(--lv-space-4); background: var(--lv-bg); color: var(--lv-fg); margin: 0; }
-    @media (width < 60rem) { .split { grid-template-columns: 1fr; } }
+    footer { color: var(--lv-muted); font-size: var(--lv-text-sm); }
   </style>
 </head>
 <body>
   <main class="lv-container lv-stack">
     <header class="lv-stack">
-      <p class="lv-label"><span class="lv-led" data-on data-blink></span> RUN · style-only · zero JS</p>
+      <p class="lv-label"><span class="lv-led" data-on data-blink></span> style-only · zero JS · MIT</p>
       <h1>livery<span class="lv-glow">_</span></h1>
-      <p>Plain HTML, styled like a bench oscilloscope. Black is phosphor on glass, white is ink on chart paper. The same markup and the same tokens are used for both.</p>
+      <p>Paint for plain HTML. livery ships looks only, with no scripts, no components to mount and no runtime. The same markup works on white and on black.</p>
+      <figure>
+        <figcaption>Demo embed · always the latest build, unversioned</figcaption>
+        <pre><code>&lt;!-- livery demo embed: for trying it out, not for production --&gt;
+&lt;link rel="stylesheet" href="https://niaeashes.github.io/livery-css/dist/livery.min.css"&gt;</code></pre>
+        <small>This URL changes whenever <code>main</code> changes. Pin a released version for real sites.</small>
+      </figure>
     </header>
 
     <hr>
 
+    <h2>Light and dark</h2>
+    <p>Every color is a <code>light-dark()</code> pair. Set <code>data-theme</code> on any element, or leave it out to follow the OS.</p>
+
     <div class="split">
-      <section data-theme="dark" class="lv-stack" id="dark">
+      <section data-theme="dark" class="lv-stack">
         <h4>data-theme="dark"</h4>
-        <figure class="lv-screen" data-sweep>
-          <div class="lv-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="lv-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
-          <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
-            <polyline data-ch="1" points="0,40 5,28 10,20 15,22 20,33 25,47 30,58 35,60 40,52 45,40 50,28 55,20 60,22 65,33 70,47 75,58 80,60 85,52 90,40 95,28 100,20"/>
-            <polyline data-ch="2" points="0,62 10,62 10,50 30,50 30,62 50,62 50,50 70,50 70,62 90,62 90,50 100,50"/>
-            <line class="lv-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
-            <line class="lv-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
-          </svg>
-          <div class="lv-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="lv-spacer">Vpp 3.31V</span></div>
-        </figure>
+        <div class="lv-cluster">
+          <output class="lv-value" data-unit="ms">12.4</output>
+          <output class="lv-value" data-ch="2" data-unit="%">98</output>
+        </div>
+        <div class="lv-cluster">
+          <button type="submit">Save</button>
+          <button type="button" aria-pressed="true">Pinned</button>
+          <button type="button">Cancel</button>
+        </div>
+        <label>Name <input type="text" placeholder="livery"></label>
       </section>
 
-      <section data-theme="light" class="lv-stack" id="light">
+      <section data-theme="light" class="lv-stack">
         <h4>data-theme="light"</h4>
-        <figure class="lv-screen">
-          <div class="lv-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="lv-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
-          <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
-            <polyline data-ch="1" points="0,40 5,28 10,20 15,22 20,33 25,47 30,58 35,60 40,52 45,40 50,28 55,20 60,22 65,33 70,47 75,58 80,60 85,52 90,40 95,28 100,20"/>
-            <polyline data-ch="2" points="0,62 10,62 10,50 30,50 30,62 50,62 50,50 70,50 70,62 90,62 90,50 100,50"/>
-            <line class="lv-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
-            <line class="lv-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
-          </svg>
-          <div class="lv-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="lv-spacer">Vpp 3.31V</span></div>
-        </figure>
+        <div class="lv-cluster">
+          <output class="lv-value" data-unit="ms">12.4</output>
+          <output class="lv-value" data-ch="2" data-unit="%">98</output>
+        </div>
+        <div class="lv-cluster">
+          <button type="submit">Save</button>
+          <button type="button" aria-pressed="true">Pinned</button>
+          <button type="button">Cancel</button>
+        </div>
+        <label>Name <input type="text" placeholder="livery"></label>
       </section>
     </div>
 
+    <h2>Buttons</h2>
+    <p>State comes from HTML and ARIA attributes, never from classes a script adds.</p>
+    <div class="lv-cluster">
+      <button type="submit">type=submit</button>
+      <button type="button">type=button</button>
+      <button type="button" aria-pressed="true">aria-pressed=true</button>
+      <button type="button" aria-pressed="false">aria-pressed=false</button>
+      <button type="button" aria-busy="true">aria-busy</button>
+      <button type="button" disabled>disabled</button>
+    </div>
+    <div class="lv-cluster">
+      <button type="submit" data-ch="1">ch 1</button>
+      <button type="submit" data-ch="2">ch 2</button>
+      <button type="submit" data-ch="3">ch 3</button>
+      <button type="submit" data-ch="4">ch 4</button>
+      <button type="submit" data-ch="alert">alert</button>
+    </div>
+
+    <h2>Forms</h2>
     <div class="lv-grid">
-      <section class="lv-panel lv-stack" data-label="Measure">
-        <output class="lv-value" data-unit="Vpp">3.31</output>
-        <output class="lv-value" data-ch="2" data-unit="Hz">250.0</output>
-        <meter min="0" max="100" low="60" high="85" optimum="20" value="42"></meter>
-        <meter min="0" max="100" low="60" high="85" optimum="20" value="91"></meter>
-        <progress max="100" value="68"></progress>
-      </section>
-
-      <section class="lv-panel lv-stack" data-label="Trigger">
-        <div class="lv-cluster">
-          <button type="button" aria-pressed="true">Edge</button>
-          <button type="button" aria-pressed="false">Pulse</button>
-          <button type="button" data-ch="2" aria-pressed="true">CH2</button>
-        </div>
-        <label>Level <input type="text" value="1.24 V"></label>
-        <label>Slope
-          <select><option>Rising ↑</option><option>Falling ↓</option></select>
+      <section class="lv-panel lv-stack" data-label="Account">
+        <label>Email <input type="email" placeholder="you@example.com"></label>
+        <label>Plan
+          <select><option>Free</option><option>Team</option></select>
         </label>
-        <label>Holdoff <input type="range" min="0" max="100" value="30"></label>
-        <div class="lv-cluster">
-          <button type="submit">Single</button>
-          <button type="button" aria-busy="true">Auto</button>
-          <button type="button" disabled>Force</button>
-        </div>
+        <label>Invalid <input type="text" value="not ok" aria-invalid="true"></label>
+        <label>Note <textarea placeholder="Anything else?"></textarea></label>
       </section>
 
-      <section class="lv-panel lv-stack" data-label="Channels" data-ch="4">
-        <table>
-          <thead><tr><th>CH</th><th>Coupling</th><th data-num>V/div</th></tr></thead>
-          <tbody>
-            <tr><td><span class="lv-led" data-ch="1" data-on></span> 1</td><td>DC</td><td data-num>0.500</td></tr>
-            <tr><td><span class="lv-led" data-ch="2" data-on></span> 2</td><td>DC</td><td data-num>1.000</td></tr>
-            <tr><td><span class="lv-led" data-ch="3"></span> 3</td><td>AC</td><td data-num>0.200</td></tr>
-            <tr><td><span class="lv-led" data-ch="4" data-on></span> 4</td><td>GND</td><td data-num>2.000</td></tr>
-          </tbody>
-        </table>
-        <label><input type="checkbox" checked> Bandwidth limit 20MHz</label>
-        <label><input type="radio" name="p" checked> Probe ×10</label>
+      <section class="lv-panel lv-stack" data-label="Options" data-ch="3">
+        <fieldset>
+          <legend>Notifications</legend>
+          <label><input type="checkbox" checked> Email</label>
+          <label><input type="checkbox"> Push</label>
+          <label><input type="radio" name="freq" checked> Daily</label>
+          <label><input type="radio" name="freq"> Weekly</label>
+        </fieldset>
+        <label>Volume <input type="range" min="0" max="100" value="40"></label>
+        <label>Upload <progress max="100" value="68"></progress></label>
+        <label>Disk <meter min="0" max="100" low="60" high="85" optimum="20" value="91"></meter></label>
       </section>
     </div>
+
+    <h2>Table</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Service</th><th data-num>Latency</th><th data-num>Uptime</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lv-led" data-ch="1" data-on></span> up</td><td>api</td><td data-num>42 ms</td><td data-num>99.98%</td></tr>
+        <tr><td><span class="lv-led" data-ch="2" data-on></span> slow</td><td>search</td><td data-num>380 ms</td><td data-num>99.71%</td></tr>
+        <tr><td><span class="lv-led" data-ch="alert" data-on data-blink></span> down</td><td>mailer</td><td data-num>—</td><td data-num>97.20%</td></tr>
+        <tr><td><span class="lv-led" data-ch="3"></span> idle</td><td>batch</td><td data-num>—</td><td data-num>100.00%</td></tr>
+      </tbody>
+    </table>
 
     <h2>Typography</h2>
-    <p>Body text with <a href="#">a link</a>, <code>--lv-accent</code>, <kbd>Run/Stop</kbd>, and a <mark>marked cursor region</mark>. <small>Small print reads like silkscreen.</small></p>
+    <p>Body text with <a href="#">a link</a>, <code>--lv-accent</code>, <kbd>Ctrl</kbd> <kbd>K</kbd>, <strong>strong</strong>, and a <mark>marked region</mark>. <small>Small print.</small></p>
     <blockquote>Everything visible comes from tokens. Change <code>--lv-accent</code> or set <code>data-ch</code> to retune a whole subtree.</blockquote>
+    <ul>
+      <li>Cascade layers, so your own CSS always wins</li>
+      <li>Zero-specificity base styles with <code>:where()</code></li>
+      <li>OKLCH colors and <code>light-dark()</code></li>
+    </ul>
     <dl>
-      <dt>Layers</dt><dd>livery.reset · tokens · base · components · utilities</dd>
-      <dt>State</dt><dd>:checked, :disabled, :user-invalid, [aria-pressed], [aria-busy]</dd>
-      <dt>Theme</dt><dd>light-dark() + color-scheme, per subtree</dd>
+      <dt>Full</dt><dd><code>livery.css</code></dd>
+      <dt>Classless</dt><dd><code>livery.classless.css</code></dd>
+      <dt>Tokens</dt><dd><code>livery.tokens.css</code></dd>
     </dl>
-    <pre><code>&lt;link rel="stylesheet" href="livery.css"&gt;
-&lt;section data-theme="dark" data-ch="2"&gt;…&lt;/section&gt;</code></pre>
-    <details><summary>Classless build</summary><p><code>livery.classless.css</code> ships tokens and base only: no <code>.lv-*</code> classes.</p></details>
+    <details><summary>Classless build</summary><p><code>livery.classless.css</code> ships tokens and base styles only, with no <code>.lv-*</code> classes.</p></details>
+
+    <hr>
+
+    <footer class="lv-cluster">
+      <span>livery · MIT</span>
+      <a href="https://github.com/niaeashes/livery-css">GitHub</a>
+    </footer>
   </main>
 </body>
 </html>

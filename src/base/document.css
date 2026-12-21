@@ -153,7 +153,7 @@
     color: var(--lv-muted);
     border-block-end: var(--lv-stroke) solid var(--lv-fg);
   }
-  :where(td:is([data-num], .num)) { text-align: end; }
+  :where(:is(td, th):is([data-num], .num)) { text-align: end; }
   :where(tbody tr:hover) { background: color-mix(in oklch, var(--lv-accent) 7%, transparent); }
 
   :where(details) {
