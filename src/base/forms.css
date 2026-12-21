@@ -173,6 +173,19 @@
       to right, var(--lv-accent) 0 calc(var(--lv-div) / 3 - 2px), transparent 0 calc(var(--lv-div) / 3)
     );
   }
+  /* Firefox has one ::-moz-meter-bar and exposes the state as a pseudo-class
+     on <meter>. These come after the rule above and tie its specificity, so
+     they win. */
+  :where(meter:-moz-meter-sub-optimum)::-moz-meter-bar {
+    background: repeating-linear-gradient(
+      to right, var(--lv-warn) 0 calc(var(--lv-div) / 3 - 2px), transparent 0 calc(var(--lv-div) / 3)
+    );
+  }
+  :where(meter:-moz-meter-sub-sub-optimum)::-moz-meter-bar {
+    background: repeating-linear-gradient(
+      to right, var(--lv-alert) 0 calc(var(--lv-div) / 3 - 2px), transparent 0 calc(var(--lv-div) / 3)
+    );
+  }
 
   @keyframes lv-spin { to { rotate: 1turn; } }
 }
