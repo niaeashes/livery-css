@@ -1,0 +1,171 @@
+/*
+ * Search conditions: a nested list with data-op reads as a trigger expression.
+ *
+ *   <ul data-op="and" aria-label="Search conditions">
+ *     <li><var>status</var> = <data value="open">open</data></li>
+ *     <li data-ch="2"><var>priority</var> ≥ <data value="2">P2</data></li>
+ *     <li>
+ *       <ul data-op="or">
+ *         <li><var>label</var> ∋ <q>bug</q></li>
+ *         <li><ul data-op="not"><li><var>assignee</var> = <data>me</data></li></ul></li>
+ *       </ul>
+ *     </li>
+ *     <li><s><var>updated</var> ≥ <time datetime="2026-12-01">12/01</time></s></li>
+ *   </ul>
+ *
+ *   data-op       "and" | "or" | "not". The operator is drawn between the items;
+ *                 "not" takes one item and draws a NOT label in front of it.
+ *   condition     starts with <var> (the field) or with <s>. The operator is
+ *                 plain text, the value is <data>, <time> or <q>.
+ *   nested list   a group, drawn in brackets.
+ *   <s>           a condition switched off for now.
+ *   data-ch       colors one condition or a whole group, as anywhere else.
+ *
+ * Pointing at things (no JS):
+ *   a condition        lights that condition only.
+ *   an AND / OR label  lights the label and the two items it joins.
+ *   a group's brackets or the space between its items
+ *                      lights the group, but only while nothing inside it is lit.
+ *   The whole expression is never lit.
+ *
+ * The labels come from tokens, so they can be translated. A label sits in a
+ * fixed-width slot between items; widen the slot for longer words:
+ *   :root { --lv-op-and: "かつ"; --lv-op-or: "または"; --lv-op-not: "でない"; --lv-op-size: 3rem; }
+ */
+@layer livery.tokens {
+  :root {
+    --lv-op-and: "AND";
+    --lv-op-or: "OR";
+    --lv-op-not: "NOT";
+    --lv-op-size: 2.25rem;
+  }
+}
+
+@layer livery.base {
+  :where(ul[data-op]) {
+    /* The group's own accent, so a data-ch on one item does not recolor
+       the operator in front of it: that operator belongs to the group. */
+    --_lv-op: var(--lv-accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--lv-space-1) var(--lv-space-2);
+    padding: 0;
+    list-style: none;
+    font-family: var(--lv-font-mono);
+    font-size: var(--lv-text-sm);
+  }
+  /* A group sits inline inside the item that holds it. */
+  :where(ul[data-op] ul[data-op]) {
+    display: inline-flex;
+    margin: 0;
+    padding-inline: 0.2em;
+    border-radius: var(--lv-radius);
+    font-size: inherit;
+  }
+
+  /* One item: a condition, or a group. */
+  :where(ul[data-op] > li) {
+    position: relative;
+    padding-inline: 0.2em;
+    border-radius: var(--lv-radius);
+    color: var(--lv-accent);
+    transition: background var(--lv-fast) var(--lv-ease);
+  }
+  :where(ul[data-op] > li:has(> ul[data-op])) { display: flex; padding-inline: 0; }
+
+  /* Field muted, operator lit, value bright. */
+  :where(ul[data-op] var) {
+    font-style: normal;
+    color: var(--lv-muted);
+  }
+  :where(ul[data-op] :is(data, time, q)) {
+    color: var(--lv-fg);
+    font-weight: 600;
+  }
+
+  /*
+   * AND / OR labels hang in a slot to the left of every item but the first,
+   * outside the item's box, so pointing at a label and pointing at the
+   * condition next to it are told apart.
+   */
+  :where(ul[data-op]:is([data-op="and"], [data-op="or"]) > li + li) {
+    margin-inline-start: calc(var(--lv-op-size) + var(--lv-space-2));
+  }
+  :where(ul[data-op="and"] > li + li)::before,
+  :where(ul[data-op="or"] > li + li)::before {
+    position: absolute;
+    inset-inline-end: calc(100% + var(--lv-space-2));
+    inline-size: var(--lv-op-size);
+    text-align: center;
+  }
+  :where(ul[data-op="and"] > li + li)::before { content: var(--lv-op-and); }
+  :where(ul[data-op="or"] > li + li)::before { content: var(--lv-op-or); }
+  :where(ul[data-op="not"])::before { content: var(--lv-op-not); }
+
+  :where(ul[data-op="and"] > li + li)::before,
+  :where(ul[data-op="or"] > li + li)::before,
+  :where(ul[data-op="not"])::before {
+    padding-inline: 0.4em;
+    border: var(--lv-stroke) solid var(--lv-line);
+    border-radius: var(--lv-radius);
+    font-size: var(--lv-text-xs);
+    font-weight: 400;
+    letter-spacing: var(--lv-tracking-label);
+    text-transform: uppercase;
+    color: var(--lv-muted);
+    transition: color var(--lv-fast) var(--lv-ease), border-color var(--lv-fast) var(--lv-ease);
+  }
+
+  /* A nested group is bracketed. */
+  :where(ul[data-op] ul[data-op]:not([data-op="not"]))::before { content: "["; }
+  :where(ul[data-op] ul[data-op]:not([data-op="not"]))::after { content: "]"; }
+  :where(ul[data-op] ul[data-op]:not([data-op="not"]))::before,
+  :where(ul[data-op] ul[data-op]:not([data-op="not"]))::after {
+    color: var(--lv-muted);
+    font-weight: 600;
+  }
+
+  /* <s>: a condition switched off for now. */
+  :where(ul[data-op] s) {
+    text-decoration-color: var(--lv-faint);
+  }
+  :where(ul[data-op] s, ul[data-op] s *) {
+    color: var(--lv-faint);
+  }
+
+  /*
+   * Hit layer: the condition's first element stretches an empty box over the
+   * whole condition, so pointing anywhere on it (the operator text too) lands
+   * on a child. "The item is hovered but no child is" then means the pointer
+   * is on the item's own label.
+   */
+  :where(ul[data-op] > li > :is(var, s):first-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* --- Lit states ----------------------------------------------------- */
+
+  /* A condition under the pointer, or holding focus. */
+  :where(ul[data-op] > li:not(:has(> ul[data-op])):has(:hover, :focus-visible)),
+  /* The two items an AND / OR label joins: the one it hangs on… */
+  :where(ul[data-op] > li + li:hover:not(:has(:hover))),
+  /* …and the one before it. */
+  :where(ul[data-op] > li:has(+ li:hover):not(:has(+ li :hover))),
+  /* A group, while nothing inside it is lit. */
+  :where(ul[data-op] ul[data-op]:hover:not(:has(> li:hover))) {
+    background: color-mix(in oklch, var(--lv-accent) 14%, transparent);
+  }
+
+  /* The label under the pointer. */
+  :where(ul[data-op] > li + li:hover:not(:has(:hover)))::before,
+  /* A lit group's brackets, or its NOT label. */
+  :where(ul[data-op] ul[data-op]:hover:not(:has(> li:hover)))::before,
+  :where(ul[data-op] ul[data-op]:hover:not(:has(> li:hover)))::after {
+    color: var(--_lv-op);
+    border-color: var(--_lv-op);
+    text-shadow: 0 0 0.5em var(--lv-glow);
+  }
+}

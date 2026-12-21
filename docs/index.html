@@ -158,6 +158,39 @@
     </dl>
     <details><summary>Classless build</summary><p><code>livery.classless.css</code> ships tokens and base styles only, with no <code>.lv-*</code> classes.</p></details>
 
+    <h2>Search conditions</h2>
+    <p>A list with <code>data-op</code> reads as a trigger expression. Nest a list for a group; the operator is drawn between the items.</p>
+    <ul data-op="and" aria-label="Search conditions">
+      <li><var>status</var> = <data value="open">open</data></li>
+      <li data-ch="2"><var>priority</var> ≥ <data value="2">P2</data></li>
+      <li>
+        <ul data-op="or">
+          <li><var>label</var> ∋ <q>bug</q></li>
+          <li><var>label</var> ∋ <q>regression</q></li>
+          <li><ul data-op="not"><li><var>assignee</var> = <data>me</data></li></ul></li>
+        </ul>
+      </li>
+      <li><s><var>updated</var> ≥ <time datetime="2026-12-01">12/01</time></s></li>
+      <li><var>repo</var> = <data>livery</data></li>
+    </ul>
+    <pre><code>&lt;ul data-op="and" aria-label="Search conditions"&gt;
+  &lt;li&gt;&lt;var&gt;status&lt;/var&gt; = &lt;data value="open"&gt;open&lt;/data&gt;&lt;/li&gt;
+  &lt;li&gt;
+    &lt;ul data-op="or"&gt;
+      &lt;li&gt;&lt;var&gt;label&lt;/var&gt; ∋ &lt;q&gt;bug&lt;/q&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;ul data-op="not"&gt;&lt;li&gt;&lt;var&gt;assignee&lt;/var&gt; = &lt;data&gt;me&lt;/data&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;&lt;s&gt;&lt;var&gt;updated&lt;/var&gt; ≥ &lt;time datetime="2026-12-01"&gt;12/01&lt;/time&gt;&lt;/s&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    <dl>
+      <dt>data-op</dt><dd><code>and</code>, <code>or</code> or <code>not</code>. A <code>not</code> list takes one item and puts a NOT label in front of it.</dd>
+      <dt>Condition</dt><dd>Starts with the field, <code>&lt;var&gt;</code> (or with <code>&lt;s&gt;</code>); the operator is plain text, the value is <code>&lt;data&gt;</code>, <code>&lt;time&gt;</code> or <code>&lt;q&gt;</code>.</dd>
+      <dt>&lt;s&gt;</dt><dd>A condition switched off for now.</dd>
+      <dt>Hover</dt><dd>A condition lights alone. An AND or OR label lights with the two items it joins. A group lights from its brackets or the space between its items, only while nothing inside it is lit.</dd>
+      <dt>Labels</dt><dd><code>--lv-op-and</code>, <code>--lv-op-or</code> and <code>--lv-op-not</code>, so they can be translated. Widen <code>--lv-op-size</code> for longer words.</dd>
+    </dl>
+
     <hr>
 
     <footer class="lv-cluster">
