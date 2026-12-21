@@ -145,8 +145,11 @@
     text-align: start;
     border-block-end: var(--lv-stroke) dotted var(--lv-line);
   }
-  :where(th) {
-    font-weight: 600;
+  /* Every th is bold; only a header row (thead, or a row of th alone)
+     gets the silkscreened label look. A th beside td in its row is a
+     row header and keeps the body's size, color and dotted rule. */
+  :where(th) { font-weight: 600; }
+  :where(thead th, tr:not(:has(td)) > th) {
     font-size: var(--lv-text-xs);
     text-transform: uppercase;
     letter-spacing: var(--lv-tracking-label);
