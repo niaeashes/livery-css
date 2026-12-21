@@ -13,9 +13,9 @@ const dist = join(root, "dist");
 const targets = browserslistToTargets(browserslist(undefined, { path: root }));
 
 const entries = [
-  "scope.css",
-  "scope.tokens.css",
-  "scope.classless.css",
+  "livery.css",
+  "livery.tokens.css",
+  "livery.classless.css",
 ];
 
 async function build(input, output, { minify = false } = {}) {

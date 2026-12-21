@@ -1,4 +1,4 @@
-@layer scope.reset {
+@layer livery.reset {
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
   html { -webkit-text-size-adjust: none; text-size-adjust: none; }

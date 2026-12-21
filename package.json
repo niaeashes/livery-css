@@ -1,27 +1,27 @@
 {
-  "name": "scope",
+  "name": "livery-css",
   "version": "0.0.0",
-  "private": true,
   "description": "Style-only CSS framework with an oscilloscope aesthetic. Works on white and black.",
+  "license": "MIT",
   "type": "module",
-  "style": "./dist/scope.css",
-  "main": "./dist/scope.css",
+  "style": "./dist/livery.css",
+  "main": "./dist/livery.css",
   "exports": {
     ".": {
-      "style": "./dist/scope.css",
-      "default": "./dist/scope.css"
+      "style": "./dist/livery.css",
+      "default": "./dist/livery.css"
     },
     "./min": {
-      "style": "./dist/scope.min.css",
-      "default": "./dist/scope.min.css"
+      "style": "./dist/livery.min.css",
+      "default": "./dist/livery.min.css"
     },
     "./tokens": {
-      "style": "./dist/scope.tokens.css",
-      "default": "./dist/scope.tokens.css"
+      "style": "./dist/livery.tokens.css",
+      "default": "./dist/livery.tokens.css"
     },
     "./classless": {
-      "style": "./dist/scope.classless.css",
-      "default": "./dist/scope.classless.css"
+      "style": "./dist/livery.classless.css",
+      "default": "./dist/livery.classless.css"
     },
     "./components/*": {
       "style": "./dist/components/*.css",

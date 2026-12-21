@@ -1,7 +1,7 @@
 /*
- * .sc-readout — the status strip under a trace.
+ * .lv-readout — the status strip under a trace.
  *
- *   <div class="sc-readout">
+ *   <div class="lv-readout">
  *     <span data-ch="1">CH1</span> <span>500mV/div</span>
  *     <span data-ch="2">CH2</span> <span>1V/div</span>
  *     <span>M 2ms</span>
@@ -10,47 +10,47 @@
  * A child with [data-ch] becomes a channel chip in that channel's color.
  * <output> and <data> inside get the big digital-readout treatment.
  */
-@layer scope.components {
-  .sc-readout {
+@layer livery.components {
+  .lv-readout {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--sc-space-1) var(--sc-space-2);
-    font-family: var(--sc-font-mono);
-    font-size: var(--sc-text-xs);
+    gap: var(--lv-space-1) var(--lv-space-2);
+    font-family: var(--lv-font-mono);
+    font-size: var(--lv-text-xs);
     letter-spacing: 0.04em;
-    color: var(--sc-fg);
+    color: var(--lv-fg);
   }
 
-  .sc-readout > [data-ch] {
+  .lv-readout > [data-ch] {
     padding: 0 0.45em;
-    border-radius: var(--sc-radius);
-    background: var(--sc-accent);
-    color: var(--sc-on-accent);
+    border-radius: var(--lv-radius);
+    background: var(--lv-accent);
+    color: var(--lv-on-accent);
     font-weight: 700;
-    box-shadow: 0 0 0.6em var(--sc-glow);
+    box-shadow: 0 0 0.6em var(--lv-glow);
   }
-  .sc-readout > [data-ch] + * { color: var(--sc-accent); }
+  .lv-readout > [data-ch] + * { color: var(--lv-accent); }
 
-  .sc-readout > :where(.sc-spacer) { margin-inline-start: auto; }
+  .lv-readout > :where(.lv-spacer) { margin-inline-start: auto; }
 
-  /* Big numeric value: <output class="sc-value" data-unit="V">3.31</output> */
-  .sc-value {
+  /* Big numeric value: <output class="lv-value" data-unit="V">3.31</output> */
+  .lv-value {
     display: inline-flex;
     align-items: baseline;
     gap: 0.2em;
-    font-family: var(--sc-font-mono);
-    font-size: var(--sc-text-2xl);
+    font-family: var(--lv-font-mono);
+    font-size: var(--lv-text-2xl);
     font-weight: 500;
     line-height: 1;
-    color: var(--sc-accent);
-    text-shadow: 0 0 0.35em var(--sc-glow);
+    color: var(--lv-accent);
+    text-shadow: 0 0 0.35em var(--lv-glow);
     font-variant-numeric: tabular-nums slashed-zero;
   }
-  .sc-value[data-unit]::after {
+  .lv-value[data-unit]::after {
     content: attr(data-unit);
     font-size: 0.4em;
-    color: var(--sc-muted);
+    color: var(--lv-muted);
     text-shadow: none;
   }
 }

@@ -1,5 +1,0 @@
-/*! scope (tokens) — custom properties only. Pair with dist/components/*.css */
-@layer scope.reset, scope.tokens, scope.base, scope.components, scope.utilities;
-
-@import "./tokens/color.css";
-@import "./tokens/scale.css";

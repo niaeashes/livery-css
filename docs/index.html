@@ -3,67 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>scope — style-only CSS</title>
-  <link rel="stylesheet" href="../dist/scope.css">
+  <title>livery — style-only CSS</title>
+  <link rel="stylesheet" href="../dist/livery.css">
   <style>
     /* demo-only: page chrome */
-    body { padding-block: var(--sc-space-5); }
+    body { padding-block: var(--lv-space-5); }
     .split { display: grid; grid-template-columns: 1fr 1fr; }
-    .split > * { padding: var(--sc-space-4); background: var(--sc-bg); color: var(--sc-fg); margin: 0; }
+    .split > * { padding: var(--lv-space-4); background: var(--lv-bg); color: var(--lv-fg); margin: 0; }
     @media (width < 60rem) { .split { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <main class="sc-container sc-stack">
-    <header class="sc-stack">
-      <p class="sc-label"><span class="sc-led" data-on data-blink></span> RUN · style-only · zero JS</p>
-      <h1>scope<span class="sc-glow">_</span></h1>
+  <main class="lv-container lv-stack">
+    <header class="lv-stack">
+      <p class="lv-label"><span class="lv-led" data-on data-blink></span> RUN · style-only · zero JS</p>
+      <h1>livery<span class="lv-glow">_</span></h1>
       <p>Plain HTML, styled like a bench oscilloscope. Black is phosphor on glass, white is ink on chart paper. The same markup and the same tokens are used for both.</p>
     </header>
 
     <hr>
 
     <div class="split">
-      <section data-theme="dark" class="sc-stack" id="dark">
+      <section data-theme="dark" class="lv-stack" id="dark">
         <h4>data-theme="dark"</h4>
-        <figure class="sc-screen" data-sweep>
-          <div class="sc-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="sc-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
+        <figure class="lv-screen" data-sweep>
+          <div class="lv-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="lv-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
           <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
             <polyline data-ch="1" points="0,40 5,28 10,20 15,22 20,33 25,47 30,58 35,60 40,52 45,40 50,28 55,20 60,22 65,33 70,47 75,58 80,60 85,52 90,40 95,28 100,20"/>
             <polyline data-ch="2" points="0,62 10,62 10,50 30,50 30,62 50,62 50,50 70,50 70,62 90,62 90,50 100,50"/>
-            <line class="sc-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
-            <line class="sc-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
+            <line class="lv-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
+            <line class="lv-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
           </svg>
-          <div class="sc-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="sc-spacer">Vpp 3.31V</span></div>
+          <div class="lv-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="lv-spacer">Vpp 3.31V</span></div>
         </figure>
       </section>
 
-      <section data-theme="light" class="sc-stack" id="light">
+      <section data-theme="light" class="lv-stack" id="light">
         <h4>data-theme="light"</h4>
-        <figure class="sc-screen">
-          <div class="sc-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="sc-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
+        <figure class="lv-screen">
+          <div class="lv-readout"><span data-ch="1">CH1</span><span>500mV</span><span data-ch="2">CH2</span><span>1.00V</span><span class="lv-spacer">M 2.00ms</span><span>T ↑ 1.24V</span></div>
           <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
             <polyline data-ch="1" points="0,40 5,28 10,20 15,22 20,33 25,47 30,58 35,60 40,52 45,40 50,28 55,20 60,22 65,33 70,47 75,58 80,60 85,52 90,40 95,28 100,20"/>
             <polyline data-ch="2" points="0,62 10,62 10,50 30,50 30,62 50,62 50,50 70,50 70,62 90,62 90,50 100,50"/>
-            <line class="sc-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
-            <line class="sc-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
+            <line class="lv-cursor" data-ch="3" x1="30" y1="0" x2="30" y2="80"/>
+            <line class="lv-cursor" data-ch="3" x1="50" y1="0" x2="50" y2="80"/>
           </svg>
-          <div class="sc-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="sc-spacer">Vpp 3.31V</span></div>
+          <div class="lv-readout"><span data-ch="3">ΔT</span><span>4.00ms</span><span>1/ΔT 250Hz</span><span class="lv-spacer">Vpp 3.31V</span></div>
         </figure>
       </section>
     </div>
 
-    <div class="sc-grid">
-      <section class="sc-panel sc-stack" data-label="Measure">
-        <output class="sc-value" data-unit="Vpp">3.31</output>
-        <output class="sc-value" data-ch="2" data-unit="Hz">250.0</output>
+    <div class="lv-grid">
+      <section class="lv-panel lv-stack" data-label="Measure">
+        <output class="lv-value" data-unit="Vpp">3.31</output>
+        <output class="lv-value" data-ch="2" data-unit="Hz">250.0</output>
         <meter min="0" max="100" low="60" high="85" optimum="20" value="42"></meter>
         <meter min="0" max="100" low="60" high="85" optimum="20" value="91"></meter>
         <progress max="100" value="68"></progress>
       </section>
 
-      <section class="sc-panel sc-stack" data-label="Trigger">
-        <div class="sc-cluster">
+      <section class="lv-panel lv-stack" data-label="Trigger">
+        <div class="lv-cluster">
           <button type="button" aria-pressed="true">Edge</button>
           <button type="button" aria-pressed="false">Pulse</button>
           <button type="button" data-ch="2" aria-pressed="true">CH2</button>
@@ -73,21 +73,21 @@
           <select><option>Rising ↑</option><option>Falling ↓</option></select>
         </label>
         <label>Holdoff <input type="range" min="0" max="100" value="30"></label>
-        <div class="sc-cluster">
+        <div class="lv-cluster">
           <button type="submit">Single</button>
           <button type="button" aria-busy="true">Auto</button>
           <button type="button" disabled>Force</button>
         </div>
       </section>
 
-      <section class="sc-panel sc-stack" data-label="Channels" data-ch="4">
+      <section class="lv-panel lv-stack" data-label="Channels" data-ch="4">
         <table>
           <thead><tr><th>CH</th><th>Coupling</th><th data-num>V/div</th></tr></thead>
           <tbody>
-            <tr><td><span class="sc-led" data-ch="1" data-on></span> 1</td><td>DC</td><td data-num>0.500</td></tr>
-            <tr><td><span class="sc-led" data-ch="2" data-on></span> 2</td><td>DC</td><td data-num>1.000</td></tr>
-            <tr><td><span class="sc-led" data-ch="3"></span> 3</td><td>AC</td><td data-num>0.200</td></tr>
-            <tr><td><span class="sc-led" data-ch="4" data-on></span> 4</td><td>GND</td><td data-num>2.000</td></tr>
+            <tr><td><span class="lv-led" data-ch="1" data-on></span> 1</td><td>DC</td><td data-num>0.500</td></tr>
+            <tr><td><span class="lv-led" data-ch="2" data-on></span> 2</td><td>DC</td><td data-num>1.000</td></tr>
+            <tr><td><span class="lv-led" data-ch="3"></span> 3</td><td>AC</td><td data-num>0.200</td></tr>
+            <tr><td><span class="lv-led" data-ch="4" data-on></span> 4</td><td>GND</td><td data-num>2.000</td></tr>
           </tbody>
         </table>
         <label><input type="checkbox" checked> Bandwidth limit 20MHz</label>
@@ -96,16 +96,16 @@
     </div>
 
     <h2>Typography</h2>
-    <p>Body text with <a href="#">a link</a>, <code>--sc-accent</code>, <kbd>Run/Stop</kbd>, and a <mark>marked cursor region</mark>. <small>Small print reads like silkscreen.</small></p>
-    <blockquote>Everything visible comes from tokens. Change <code>--sc-accent</code> or set <code>data-ch</code> to retune a whole subtree.</blockquote>
+    <p>Body text with <a href="#">a link</a>, <code>--lv-accent</code>, <kbd>Run/Stop</kbd>, and a <mark>marked cursor region</mark>. <small>Small print reads like silkscreen.</small></p>
+    <blockquote>Everything visible comes from tokens. Change <code>--lv-accent</code> or set <code>data-ch</code> to retune a whole subtree.</blockquote>
     <dl>
-      <dt>Layers</dt><dd>scope.reset · tokens · base · components · utilities</dd>
+      <dt>Layers</dt><dd>livery.reset · tokens · base · components · utilities</dd>
       <dt>State</dt><dd>:checked, :disabled, :user-invalid, [aria-pressed], [aria-busy]</dd>
       <dt>Theme</dt><dd>light-dark() + color-scheme, per subtree</dd>
     </dl>
-    <pre><code>&lt;link rel="stylesheet" href="scope.css"&gt;
+    <pre><code>&lt;link rel="stylesheet" href="livery.css"&gt;
 &lt;section data-theme="dark" data-ch="2"&gt;…&lt;/section&gt;</code></pre>
-    <details><summary>Classless build</summary><p><code>scope.classless.css</code> ships tokens and base only: no <code>.sc-*</code> classes.</p></details>
+    <details><summary>Classless build</summary><p><code>livery.classless.css</code> ships tokens and base only: no <code>.lv-*</code> classes.</p></details>
   </main>
 </body>
 </html>

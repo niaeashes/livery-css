@@ -1,41 +1,41 @@
 /*
- * .sc-panel — a front-panel section with silkscreened label.
+ * .lv-panel — a front-panel section with silkscreened label.
  *
- *   <section class="sc-panel" data-label="Trigger"> … </section>
+ *   <section class="lv-panel" data-label="Trigger"> … </section>
  *
- * .sc-led — an indicator lamp.
+ * .lv-led — an indicator lamp.
  *
- *   <span class="sc-led" data-ch="1" data-on></span> RUN
+ *   <span class="lv-led" data-ch="1" data-on></span> RUN
  */
-@layer scope.components {
-  .sc-panel {
+@layer livery.components {
+  .lv-panel {
     position: relative;
-    padding: var(--sc-space-4) var(--sc-space-3) var(--sc-space-3);
-    background: var(--sc-surface);
-    border: var(--sc-stroke) solid var(--sc-line);
-    border-radius: var(--sc-radius);
+    padding: var(--lv-space-4) var(--lv-space-3) var(--lv-space-3);
+    background: var(--lv-surface);
+    border: var(--lv-stroke) solid var(--lv-line);
+    border-radius: var(--lv-radius);
   }
-  .sc-panel[data-label]::before {
+  .lv-panel[data-label]::before {
     content: attr(data-label);
     position: absolute;
     inset-block-start: 0;
-    inset-inline-start: var(--sc-space-3);
+    inset-inline-start: var(--lv-space-3);
     translate: 0 -50%;
-    padding-inline: var(--sc-space-1);
-    background: var(--sc-bg);
-    font-size: var(--sc-text-xs);
+    padding-inline: var(--lv-space-1);
+    background: var(--lv-bg);
+    font-size: var(--lv-text-xs);
     text-transform: uppercase;
-    letter-spacing: var(--sc-tracking-label);
-    color: var(--sc-muted);
+    letter-spacing: var(--lv-tracking-label);
+    color: var(--lv-muted);
   }
   /* Registration marks in the corners, like a bezel. */
-  .sc-panel::after {
+  .lv-panel::after {
     content: "";
     position: absolute;
     inset: -1px;
     pointer-events: none;
     --_m: 8px;
-    --_c: var(--sc-accent);
+    --_c: var(--lv-accent);
     background:
       linear-gradient(var(--_c), var(--_c)) top left / var(--_m) 1px,
       linear-gradient(var(--_c), var(--_c)) top left / 1px var(--_m),
@@ -48,24 +48,24 @@
     background-repeat: no-repeat;
   }
 
-  .sc-led {
+  .lv-led {
     display: inline-block;
     inline-size: 0.6em;
     block-size: 0.6em;
     border-radius: 50%;
     vertical-align: 0.05em;
-    border: var(--sc-stroke) solid var(--sc-accent);
+    border: var(--lv-stroke) solid var(--lv-accent);
     background: transparent;
   }
-  .sc-led[data-on] {
-    background: var(--sc-accent);
-    box-shadow: 0 0 0.5em var(--sc-glow), 0 0 1.2em var(--sc-glow);
+  .lv-led[data-on] {
+    background: var(--lv-accent);
+    box-shadow: 0 0 0.5em var(--lv-glow), 0 0 1.2em var(--lv-glow);
   }
-  .sc-led[data-blink] {
-    animation: sc-blink 1s steps(1) infinite;
+  .lv-led[data-blink] {
+    animation: lv-blink 1s steps(1) infinite;
   }
-  @keyframes sc-blink { 50% { opacity: 0.2; } }
+  @keyframes lv-blink { 50% { opacity: 0.2; } }
   @media (prefers-reduced-motion: reduce) {
-    .sc-led[data-blink] { animation: none; }
+    .lv-led[data-blink] { animation: none; }
   }
 }

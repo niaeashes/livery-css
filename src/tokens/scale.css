@@ -1,40 +1,40 @@
 /* Type, space, line and motion tokens. */
-@layer scope.tokens {
+@layer livery.tokens {
   :root {
-    --sc-font-mono: "JetBrains Mono", "IBM Plex Mono", "Berkeley Mono", ui-monospace,
+    --lv-font-mono: "JetBrains Mono", "IBM Plex Mono", "Berkeley Mono", ui-monospace,
       "SF Mono", Menlo, Consolas, monospace;
-    --sc-font-body: var(--sc-font-mono);
+    --lv-font-body: var(--lv-font-mono);
 
-    --sc-text-xs: 0.6875rem;
-    --sc-text-sm: 0.8125rem;
-    --sc-text-md: 0.9375rem;
-    --sc-text-lg: 1.25rem;
-    --sc-text-xl: 1.75rem;
-    --sc-text-2xl: 2.5rem;
-    --sc-leading: 1.6;
-    --sc-tracking-label: 0.08em;
+    --lv-text-xs: 0.6875rem;
+    --lv-text-sm: 0.8125rem;
+    --lv-text-md: 0.9375rem;
+    --lv-text-lg: 1.25rem;
+    --lv-text-xl: 1.75rem;
+    --lv-text-2xl: 2.5rem;
+    --lv-leading: 1.6;
+    --lv-tracking-label: 0.08em;
 
     /* One division of the graticule. Spacing is counted in divisions. */
-    --sc-div: 1.5rem;
-    --sc-space-1: calc(var(--sc-div) / 6);
-    --sc-space-2: calc(var(--sc-div) / 3);
-    --sc-space-3: calc(var(--sc-div) / 2);
-    --sc-space-4: var(--sc-div);
-    --sc-space-5: calc(var(--sc-div) * 2);
+    --lv-div: 1.5rem;
+    --lv-space-1: calc(var(--lv-div) / 6);
+    --lv-space-2: calc(var(--lv-div) / 3);
+    --lv-space-3: calc(var(--lv-div) / 2);
+    --lv-space-4: var(--lv-div);
+    --lv-space-5: calc(var(--lv-div) * 2);
 
-    --sc-stroke: 1px;
-    --sc-trace: 2px;
-    --sc-radius: 2px;
+    --lv-stroke: 1px;
+    --lv-trace: 2px;
+    --lv-radius: 2px;
 
-    --sc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --sc-fast: 120ms;
-    --sc-slow: 400ms;
+    --lv-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --lv-fast: 120ms;
+    --lv-slow: 400ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
     :root {
-      --sc-fast: 0ms;
-      --sc-slow: 0ms;
+      --lv-fast: 0ms;
+      --lv-slow: 0ms;
     }
   }
 }
