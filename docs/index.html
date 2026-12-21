@@ -89,6 +89,24 @@
       <button type="submit" data-ch="alert">alert</button>
     </div>
 
+    <h2>Header</h2>
+    <p>A <code>&lt;header&gt;</code> placed directly in <code>&lt;body&gt;</code> becomes the site header, like the one at the top of this page. A <code>&lt;header&gt;</code> inside <code>&lt;article&gt;</code> or <code>&lt;section&gt;</code> stays a plain block.</p>
+    <pre><code>&lt;body&gt;
+  &lt;header data-sticky&gt;
+    &lt;a href="/"&gt;livery&lt;/a&gt;
+    &lt;nav&gt;&lt;ul&gt;
+      &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/docs/"&gt;Docs&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;&lt;/nav&gt;
+  &lt;/header&gt;</code></pre>
+    <dl>
+      <dt>Brand</dt><dd>The first child, set like a model name on the front panel.</dd>
+      <dt>Nav links</dt><dd>Drawn as keys, with the same styles as <code>&lt;button&gt;</code>.</dd>
+      <dt>aria-current</dt><dd>Lights the key for the current page.</dd>
+      <dt>data-sticky</dt><dd>Opt-in: pins the header to the top while scrolling.</dd>
+      <dt>Narrow screens</dt><dd>The nav wraps. Anything more is up to your page.</dd>
+    </dl>
+
     <h2>Forms</h2>
     <div class="lv-grid">
       <section class="lv-panel lv-stack" data-label="Account">
