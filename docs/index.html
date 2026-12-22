@@ -191,6 +191,53 @@
       <dt>Labels</dt><dd><code>--lv-op-and</code>, <code>--lv-op-or</code> and <code>--lv-op-not</code>, so they can be translated. Widen <code>--lv-op-size</code> for longer words.</dd>
     </dl>
 
+    <h2>Search</h2>
+    <p>Controls inside <code>&lt;search&gt;</code> sit in one compact row at one height. A <code>&lt;label&gt;</code> becomes a segment with its text as the silkscreen.</p>
+    <search>
+      <form onsubmit="return false">
+        <input type="search" name="q" placeholder="Keyword" aria-label="Keyword">
+        <label>Status
+          <select name="status"><option>Any</option><option selected>Open</option><option>Closed</option></select>
+        </label>
+        <label>Since <input type="date" name="since" value="2026-12-01"></label>
+        <label>Min <input type="number" name="min" value="3"></label>
+        <label><input type="checkbox" name="mine" checked> Mine</label>
+        <label><input type="checkbox" name="draft"> Drafts</label>
+        <fieldset>
+          <legend>Priority</legend>
+          <label><input type="checkbox" name="p" value="1" checked> P1</label>
+          <label><input type="checkbox" name="p" value="2" checked> P2</label>
+          <label><input type="checkbox" name="p" value="3"> P3</label>
+        </fieldset>
+        <fieldset data-ch="3">
+          <legend>Sort</legend>
+          <label><input type="radio" name="sort" checked> New</label>
+          <label><input type="radio" name="sort"> Hot</label>
+        </fieldset>
+        <button type="reset">Clear</button>
+        <button type="submit">Search</button>
+      </form>
+    </search>
+    <pre><code>&lt;search&gt;
+  &lt;form&gt;
+    &lt;input type="search" name="q" placeholder="Keyword" aria-label="Keyword"&gt;
+    &lt;label&gt;Status &lt;select name="status"&gt;…&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="mine"&gt; Mine&lt;/label&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Priority&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="checkbox" name="p" value="1"&gt; P1&lt;/label&gt;
+      &lt;label&gt;&lt;input type="checkbox" name="p" value="2"&gt; P2&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;button type="submit"&gt;Search&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/search&gt;</code></pre>
+    <dl>
+      <dt>&lt;label&gt;</dt><dd>A segment. Its text is the silkscreen; the control sits inside without a border. A checked checkbox or radio lights the segment.</dd>
+      <dt>&lt;fieldset&gt;</dt><dd>One segment for several checkboxes or radios, with the <code>&lt;legend&gt;</code> as its silkscreen.</dd>
+      <dt>Bare control</dt><dd>An <code>&lt;input&gt;</code> or <code>&lt;select&gt;</code> straight in the row is a segment of its own; give it an <code>aria-label</code>. <code>type="search"</code> takes the spare width.</dd>
+      <dt>&lt;form&gt;</dt><dd>Optional. Without one, <code>&lt;search&gt;</code> itself is the row.</dd>
+    </dl>
+
     <hr>
 
     <footer class="lv-cluster">

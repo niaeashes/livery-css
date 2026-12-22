@@ -56,7 +56,7 @@ src/
   livery.classless.css  entry: reset + tokens + base (no .lv-* classes)
   livery.tokens.css     entry: custom properties only
   tokens/               color.css (palette → roles, light-dark pairs), scale.css (type/space/motion)
-  base/                 reset.css, document.css, forms.css, query.css   ← classless, :where()
+  base/                 reset.css, document.css, forms.css, query.css, search.css   ← classless, :where()
   components/           screen.css, readout.css, panel.css   ← .lv-*, one file each
   utilities/            layout.css
 scripts/build.mjs       Lightning CSS: bundle @import → lower for targets → minify

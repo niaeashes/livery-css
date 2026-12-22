@@ -7,6 +7,7 @@
 @import "./base/document.css";
 @import "./base/forms.css";
 @import "./base/query.css";
+@import "./base/search.css";
 @import "./components/screen.css";
 @import "./components/readout.css";
 @import "./components/panel.css";

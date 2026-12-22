@@ -1,0 +1,135 @@
+/*
+ * <search>: a compact control strip. Inputs, selects, checkboxes and keys sit
+ * in one wrapping row at one height, like the controls along a front panel.
+ *
+ *   <search>
+ *     <form>
+ *       <input type="search" name="q" placeholder="Search" aria-label="Keyword">
+ *       <label>Status <select name="status">…</select></label>
+ *       <label>Since <input type="date" name="since"></label>
+ *       <label><input type="checkbox" name="mine"> Mine</label>
+ *       <fieldset>
+ *         <legend>Priority</legend>
+ *         <label><input type="checkbox" name="p" value="1"> P1</label>
+ *         <label><input type="checkbox" name="p" value="2"> P2</label>
+ *       </fieldset>
+ *       <button type="submit">Search</button>
+ *     </form>
+ *   </search>
+ *
+ *   <label>        a segment: its text is the silkscreen, the control sits
+ *                  borderless inside. A checkbox or radio segment lights when
+ *                  checked.
+ *   <fieldset>     one segment holding several checkboxes or radios; the
+ *                  <legend> is its silkscreen.
+ *   bare control   an <input> or <select> straight in the row is a segment
+ *                  of its own; give it an aria-label. type="search" takes the
+ *                  spare width.
+ *   <button>       a key at the same height.
+ *
+ * The <form> is optional: without one, <search> itself is the row.
+ */
+@layer livery.base {
+  :where(search:not(:has(> form)), search > form) {
+    --_lv-h: calc(var(--lv-div) * 1.25);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--lv-space-2);
+  }
+  :where(search:not(:has(> form)), search > form) > :where(*) { margin: 0; }
+
+  /* --- Segments: a label, a fieldset, or a bare control --------------- */
+  :where(search:not(:has(> form)), search > form) > :where(label, fieldset) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lv-space-2);
+    min-block-size: var(--_lv-h);
+    padding: 0 var(--lv-space-2);
+    background: var(--lv-screen);
+    border: var(--lv-stroke) solid var(--lv-line);
+    border-radius: var(--lv-radius);
+    transition: border-color var(--lv-fast) var(--lv-ease), box-shadow var(--lv-fast) var(--lv-ease);
+  }
+  /* The legend joins the row instead of sitting on the border. */
+  :where(search fieldset > legend) {
+    float: inline-start;
+    padding: 0;
+    color: var(--lv-muted);
+  }
+  /* A fieldset's content box only grows to fit, so its items take the full
+     segment height themselves to stay centered. */
+  :where(search fieldset) > :where(legend, label) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lv-space-1);
+    min-block-size: calc(var(--_lv-h) - 2 * var(--lv-stroke));
+  }
+
+  :where(search:not(:has(> form)), search > form)
+    > :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"]), select) {
+    inline-size: auto;
+    min-block-size: var(--_lv-h);
+    padding-block: 0;
+    border-block-end-width: var(--lv-stroke);
+    border-block-end-color: var(--lv-line);
+    font-size: var(--lv-text-sm);
+  }
+  :where(search:not(:has(> form)), search > form) > :where(input[type="search"]) {
+    flex: 1 1 16ch;
+  }
+
+  /* --- Controls inside a segment: borderless, sized to their content --- */
+  :where(search label) > :where(input, select) {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  :where(search label) > :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select) {
+    inline-size: 12ch;
+    min-block-size: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--lv-fg);
+    font-size: var(--lv-text-sm);
+  }
+  :where(search label) > :where(input[type="number"]) { inline-size: 7ch; }
+  :where(search label) > :where(input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select) {
+    inline-size: auto;
+  }
+  :where(search label) > :where(input[type="range"]) { inline-size: 8rem; }
+  :where(search label) > :where(input:is([type="checkbox"], [type="radio"])) {
+    margin: 0;
+  }
+
+  /* --- States, shown on the whole segment ----------------------------- */
+  :where(search:not(:has(> form)), search > form) > :where(label, fieldset):has(:focus-visible),
+  :where(search:not(:has(> form)), search > form) > :where(input, select):focus-visible {
+    border-color: var(--lv-accent);
+    box-shadow: 0 0 0.6em var(--lv-glow);
+  }
+  /* A checked toggle lights its segment, like a latched key. */
+  :where(search:not(:has(> form)), search > form) > :where(label):has(> :is([type="checkbox"], [type="radio"]):checked) {
+    border-color: var(--lv-accent);
+    color: var(--lv-accent);
+  }
+  :where(search fieldset > label):has(> :checked) { color: var(--lv-accent); }
+
+  :where(search:not(:has(> form)), search > form) > :where(label, fieldset):has(:is(:user-invalid, [aria-invalid="true"])) {
+    --lv-accent: var(--lv-alert);
+    border-color: var(--lv-alert);
+  }
+  :where(search:not(:has(> form)), search > form) > :where(label, fieldset):has(:disabled) {
+    opacity: 0.45;
+  }
+  :where(search label) > :where(:disabled) { opacity: 1; }
+
+  /* Keys match the segments' height. */
+  :where(search:not(:has(> form)), search > form) > :where(button, input:is([type="button"], [type="submit"], [type="reset"])) {
+    min-block-size: var(--_lv-h);
+    padding-block: 0;
+  }
+}
